@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SideHust - Cari Penghasilan Tambahan</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f5f7fb;
+    color: #172033;
+    padding-bottom: 85px;
+}
+
+header {
+    background: #172554;
+    color: white;
+    padding: 25px 20px;
+    border-radius: 0 0 25px 25px;
+}
+
+.top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: #38d9a9;
+}
+
+.avatar {
+    background: #38d9a9;
+    color: #172554;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-weight: bold;
+}
+
+.greeting {
+    margin-top: 25px;
+}
+
+.greeting h2 {
+    font-size: 22px;
+    margin-bottom: 8px;
+}
+
+.greeting p {
+    color: #cbd5e1;
+    font-size: 13px;
+}
+
+.container {
+    padding: 20px;
+}
+
+.balance {
+    background: linear-gradient(135deg,#087f5b,#20c997);
+    color: white;
+    padding: 22px;
+    border-radius: 18px;
+    margin-top: -5px;
+    box-shadow: 0 5px 15px #0001;
+}
+
+.balance small {
+    opacity: .9;
+}
+
+.balance h1 {
+    font-size: 30px;
+    margin: 12px 0;
+}
+
+.balance button {
+    background: white;
+    border: none;
+    color: #087f5b;
+    padding: 10px 18px;
+    border-radius: 9px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.section-title {
+    display: flex;
+    justify-content: space-between;
+    margin: 25px 0 15px;
+    align-items: center;
+}
+
+.section-title h3 {
+    font-size: 18px;
+}
+
+.section-title span {
+    color: #0ca678;
+    font-size: 13px;
+}
+
+.categories {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+}
+
+.category {
+    background: white;
+    border: 1px solid #e5e7eb;
+    padding: 12px 16px;
+    border-radius: 12px;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.category.active {
+    background: #087f5b;
+    color: white;
+}
+
+.search {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    margin-top: 20px;
+    outline: none;
+}
+
+.task {
+    background: white;
+    padding: 17px;
+    border-radius: 15px;
+    margin-bottom: 13px;
+    border: 1px solid #edf0f5;
+}
+
+.task-top {
+    display: flex;
+    justify-content: space-between;
+}
+
+.tag {
+    background: #e6fcf5;
+    color: #087f5b;
+    font-size: 11px;
+    padding: 6px 10px;
+    border-radius: 20px;
+}
+
+.task h4 {
+    margin: 13px 0 8px;
+    font-size: 16px;
+}
+
+.task p {
+    font-size: 13px;
+    color: #64748b;
+    line-height: 1.5;
+}
+
+.task-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 17px;
+}
+
+.price {
+    color: #087f5b;
+    font-weight: bold;
+    font-size: 17px;
+}
+
+.task button {
+    background: #172554;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+}
+
+nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: white;
+    display: flex;
+    justify-content: space-around;
+    padding: 12px 5px;
+    box-shadow: 0 -3px 15px #0001;
+    z-index: 10;
+}
+
+nav button {
+    border: none;
+    background: none;
+    color: #94a3b8;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+nav button.active {
+    color: #087f5b;
+    font-weight: bold;
+}
+
+nav b {
+    display: block;
+    font-size: 21px;
+    margin-bottom: 4px;
+}
+
+.empty {
+    background: white;
+    padding: 25px;
+    text-align: center;
+    border-radius: 15px;
+    color: #64748b;
+}
+
+.info {
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    margin-top: 15px;
+}
+
+.info h3 {
+    margin-bottom: 15px;
+}
+
+.info p {
+    margin: 12px 0;
+    color: #64748b;
+}
+
+.primary {
+    width: 100%;
+    background: #087f5b;
+    color: white;
+    border: none;
+    padding: 14px;
+    border-radius: 10px;
+    margin-top: 20px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="top">
+        <div class="logo">Side<span>Hust</span></div>
+        <div class="avatar">U</div>
+    </div>
+
+    <div class="greeting">
+        <h2>Halo, Hustler! 👋</h2>
+        <p>Temukan peluang, hasilkan penghasilan tambahan.</p>
+    </div>
+</header>
+
+<!-- BERANDA -->
+<div id="home" class="page active">
+
+<div class="container">
+
+    <div class="balance">
+        <small>Total Saldo</small>
+        <h1 id="saldo">Rp0</h1>
+        <button onclick="showPage('wallet')">Lihat Dompet →</button>
+    </div>
+
+    <div class="section-title">
+        <h3>Kategori Pekerjaan</h3>
+    </div>
+
+    <div class="categories">
+        <button class="category active" onclick="filterTask('Semua',this)">Semua</button>
+        <button class="category" onclick="filterTask('Survei',this)">📋 Survei</button>
+        <button class="category" onclick="filterTask('Digital',this)">💻 Digital</button>
+        <button class="category" onclick="filterTask('Game',this)">🎮 Game</button>
+        <button class="category" onclick="filterTask('Lapangan',this)">📍 Lapangan</button>
+    </div>
+
+    <input class="search" id="search"
+    placeholder="🔍 Cari pekerjaan..."
+    oninput="renderTasks()">
+
+    <div class="section-title">
+        <h3>🔥 Pekerjaan Tersedia</h3>
+        <span id="jumlah">0 pekerjaan</span>
+    </div>
+
+    <div id="taskList"></div>
+
+</div>
+</div>
+
+<!-- DETAIL PEKERJAAN -->
+<div id="detail" class="page">
+<div class="container">
+    <div class="section-title">
+        <h3>Detail Pekerjaan</h3>
+        <span onclick="showPage('home')">← Kembali</span>
+    </div>
+    <div class="info" id="detailContent"></div>
+</div>
+</div>
+
+<!-- DOMPET -->
+<div id="wallet" class="page">
+<div class="container">
+    <h2>Dompet Saya</h2>
+
+    <div class="balance" style="margin-top:20px">
+        <small>Saldo tersedia</small>
+        <h1 id="saldoWallet">Rp0</h1>
+        <button onclick="alert('Fitur penarikan akan tersedia pada pengembangan berikutnya.')">Tarik Saldo</button>
+    </div>
+
+    <div class="section-title">
+        <h3>Riwayat Transaksi</h3>
+    </div>
+
+    <div id="history" class="empty">
+        Belum ada transaksi.
+    </div>
+</div>
+</div>
+
+<!-- PROFIL -->
+<div id="profile" class="page">
+<div class="container">
+    <h2>Profil Pengguna</h2>
+
+    <div class="info">
+        <div class="avatar">U</div>
+        <h3 style="margin-top:15px">Pengguna SideHust</h3>
+        <p>Status: Pengguna Gratis</p>
+        <p>ID: SH-000001</p>
+        <button class="primary" onclick="alert('Fitur pengaturan profil akan dikembangkan berikutnya.')">Pengaturan Profil</button>
+    </div>
+
+    <div class="info">
+        <h3>Tentang SideHust</h3>
+        <p>Platform marketplace pekerjaan mikro untuk mempertemukan pencari penghasilan tambahan dengan penyedia pekerjaan.</p>
+        <p>Versi Prototype 1.0</p>
+    </div>
+</div>
+</div>
+
+<!-- NAVIGASI -->
+<nav>
+    <button class="active" onclick="showPage('home',this)">
+        <b>⌂</b>Beranda
+    </button>
+
+    <button onclick="showPage('wallet',this)">
+        <b>▣</b>Dompet
+    </button>
+
+    <button onclick="showPage('profile',this)">
+        <b>♙</b>Profil
+    </button>
+</nav>
+
+<script>
+
+const tasks = [
+{
+id:1,
+name:"Survei Produk Konsumen",
+category:"Survei",
+description:"Isi survei mengenai pengalaman menggunakan produk sehari-hari.",
+price:5000,
+time:"10-15 menit"
+},
+{
+id:2,
+name:"Uji Coba Aplikasi",
+category:"Digital",
+description:"Coba aplikasi dan berikan penilaian berdasarkan pengalaman penggunaan.",
+price:10000,
+time:"20 menit"
+},
+{
+id:3,
+name:"Misi Game Mobile",
+category:"Game",
+description:"Selesaikan misi permainan sesuai instruksi yang diberikan.",
+price:7500,
+time:"30 menit"
+},
+{
+id:4,
+name:"Foto Produk Toko",
+category:"Lapangan",
+description:"Ambil foto produk dan unggah sesuai ketentuan pekerjaan.",
+price:15000,
+time:"30-45 menit"
+},
+{
+id:5,
+name:"Input Data Sederhana",
+category:"Digital",
+description:"Masukkan data ke dalam formulir digital dengan teliti.",
+price:12000,
+time:"25 menit"
+},
+{
+id:6,
+name:"Survei Kepuasan Pelanggan",
+category:"Survei",
+description:"Berikan pendapat mengenai pengalaman pelayanan pelanggan.",
+price:4000,
+time:"10 menit"
+}
+];
+
+let saldo = 0;
+let selectedTask = null;
+let category = "Semua";
+let completed = [];
+let transactions = [];
+
+function rupiah(value) {
+    return "Rp" + value.toLocaleString("id-ID");
+}
+
+function renderTasks() {
+
+    const keyword = document.getElementById("search").value.toLowerCase();
+
+    const filtered = tasks.filter(t =>
+        (category === "Semua" || t.category === category) &&
+        t.name.toLowerCase().includes(keyword)
+    );
+
+    document.getElementById("jumlah").innerText =
+        filtered.length + " pekerjaan";
+
+    document.getElementById("taskList").innerHTML =
+    filtered.map(t => `
+        <div class="task">
+            <div class="task-top">
+                <span class="tag">${t.category}</span>
+                <span style="font-size:12px;color:#64748b">${t.time}</span>
+            </div>
+
+            <h4>${t.name}</h4>
+            <p>${t.description}</p>
+
+            <div class="task-bottom">
+                <span class="price">${rupiah(t.price)}</span>
+                <button onclick="openTask(${t.id})">
+                    Lihat Detail
+                </button>
+            </div>
+        </div>
+    `).join("") || '<div class="empty">Pekerjaan tidak ditemukan.</div>';
+}
+
+function filterTask(value, button) {
+    category = value;
+
+    document.querySelectorAll(".category").forEach(b =>
+        b.classList.remove("active")
+    );
+
+    button.classList.add("active");
+    renderTasks();
+}
+
+function openTask(id) {
+
+    selectedTask = tasks.find(t => t.id === id);
+
+    document.getElementById("detailContent").innerHTML = `
+        <span class="tag">${selectedTask.category}</span>
+        <h2 style="margin-top:15px">${selectedTask.name}</h2>
+
+        <p>${selectedTask.description}</p>
+
+        <p>⏱ Durasi: ${selectedTask.time}</p>
+
+        <h2 style="color:#087f5b;margin-top:20px">
+            ${rupiah(selectedTask.price)}
+        </h2>
+
+        <button class="primary" onclick="completeTask()">
+            Simulasikan Selesaikan Pekerjaan
+        </button>
+    `;
+
+    showPage("detail");
+}
+
+function completeTask() {
+
+    if(completed.includes(selectedTask.id)) {
+        alert("Pekerjaan ini sudah diselesaikan.");
+        return;
+    }
+
+    saldo += selectedTask.price;
+    completed.push(selectedTask.id);
+
+    transactions.unshift({
+        name:selectedTask.name,
+        price:selectedTask.price
+    });
+
+    updateWallet();
+
+    alert("Berhasil! Saldo simulasi bertambah " +
+    rupiah(selectedTask.price));
+
+    showPage("home");
+}
+
+function updateWallet() {
+
+    document.getElementById("saldo").innerText = rupiah(saldo);
+    document.getElementById("saldoWallet").innerText = rupiah(saldo);
+
+    const history = document.getElementById("history");
+
+    history.className = transactions.length ? "" : "empty";
+
+    history.innerHTML = transactions.length ?
+    transactions.map(t => `
+        <div class="task">
+            <h4>${t.name}</h4>
+            <span class="price">+${rupiah(t.price)}</span>
+        </div>
+    `).join("") : "Belum ada transaksi.";
+}
+
+function showPage(id, button) {
+
+    document.querySelectorAll(".page").forEach(p =>
+        p.classList.remove("active")
+    );
+
+    document.getElementById(id).classList.add("active");
+
+    document.querySelectorAll("nav button").forEach(b =>
+        b.classList.remove("active")
+    );
+
+    if(button) button.classList.add("active");
+
+    if(id === "detail") {
+        document.querySelectorAll("nav button").forEach(b =>
+            b.classList.remove("active")
+        );
+    }
+
+    window.scrollTo(0,0);
+}
+
+renderTasks();
+
+</script>
+
+</body>
+</html>
